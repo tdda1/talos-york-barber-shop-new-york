@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-modo="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Staff area, demo | York Barber Shop</title>
+<meta name="description" content="Demonstration of the York Barber Shop staff area: bookings by day, confirm, reschedule and cancel.">
+<meta name="theme-color" content="#F7F2E9">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var m=localStorage.getItem("york-tema");if(m==="escuro"||m==="claro")document.documentElement.setAttribute("data-modo",m)}catch(e){}</script>
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+
+<p class="faixa-demo" role="note"><span class="faixa-poste" aria-hidden="true"></span>Demo: nothing is saved on a server</p>
+
+<header class="adm-topo">
+  <a class="marca" href="../" aria-label="York Barber Shop, back to the site">
+    <img src="../assets/marca/emblema-200.webp" alt="" width="200" height="243">
+    <span><b>York Barber Shop</b><small>Staff area</small></span>
+  </a>
+  <div class="topo-dir">
+    <a class="voltar" href="../">Back to the site</a>
+    <button class="modo" id="modo" type="button" aria-label="Switch to the dark version">
+      <svg class="i-lua" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a7.6 7.6 0 1 0 10.2 10.2Z"/></svg>
+      <svg class="i-sol" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="adm" id="adm">
+
+  <!-- entrance: a demonstration, so no password field -->
+  <section class="entrada" id="entrada" aria-labelledby="entrada-tit">
+    <img class="entrada-emblema" src="../assets/marca/emblema-480.webp" alt="" width="480" height="584">
+    <span class="etq">Staff area · demonstration</span>
+    <h1 id="entrada-tit">The day’s chairs, <em>at a glance</em>.</h1>
+    <p>Here the barbers check the bookings made on the site, confirm them, move them to another time or cancel them. This demo opens without a password because nothing in it is real: the bookings live only in this browser.</p>
+    <p class="entrada-nota">In the real version, each barber signs in with their own email and password.</p>
+    <button class="btn btn-pri" id="entrar" type="button">Open the demo</button>
+  </section>
+
+  <!-- dashboard -->
+  <section class="painel" id="painel" aria-labelledby="painel-tit" hidden>
+    <div class="painel-cab">
+      <div>
+        <span class="etq" id="hoje-data"></span>
+        <h1 id="painel-tit">Bookings</h1>
+      </div>
+      <div class="acoes-demo">
+        <button class="btn btn-sec" id="exemplos" type="button">Load sample bookings</button>
+        <button class="btn btn-sec" id="limpar" type="button">Clear demo data</button>
+      </div>
+    </div>
+
+    <div class="resumo" id="resumo" aria-live="polite"></div>
+
+    <div class="ferramentas">
+      <div class="filtros" id="filtros" role="group" aria-label="Show bookings for">
+        <button type="button" data-f="today" aria-pressed="true">Today</button>
+        <button type="button" data-f="tomorrow" aria-pressed="false">Tomorrow</button>
+        <button type="button" data-f="week" aria-pressed="false">This week</button>
+        <button type="button" data-f="all" aria-pressed="false">All</button>
+      </div>
+      <label class="busca"><span class="sr">Search by name</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input type="search" id="busca" placeholder="Search by name" autocomplete="off">
+      </label>
+    </div>
+
+    <div class="abas-cel" role="tablist" aria-label="View">
+      <button type="button" role="tab" id="tab-lista" aria-controls="lista" aria-selected="true">List</button>
+      <button type="button" role="tab" id="tab-dia" aria-controls="agenda-dia" aria-selected="false">Day view</button>
+    </div>
+
+    <div class="colunas">
+      <section class="lista" id="lista" aria-label="Bookings by day" role="tabpanel" aria-labelledby="tab-lista"></section>
+      <section class="dia" id="agenda-dia" aria-label="Day view" role="tabpanel" aria-labelledby="tab-dia">
+        <div class="dia-cab">
+          <button type="button" class="redondo" id="dia-ant" aria-label="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+          <div><h2 id="dia-tit"></h2><p id="dia-conta"></p></div>
+          <button type="button" class="redondo" id="dia-prox" aria-label="Next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+        </div>
+        <ol class="linha" id="linha"></ol>
+      </section>
+    </div>
+  </section>
+</main>
+
+<dialog class="dlg" id="dlg-remarcar" aria-labelledby="rem-tit">
+  <form method="dialog" class="dlg-in">
+    <h2 id="rem-tit">Move this booking</h2>
+    <p class="dlg-quem" id="rem-quem"></p>
+    <p class="rot">Day</p>
+    <div class="rem-dias" id="rem-dias" role="group" aria-label="Days"></div>
+    <p class="rot">Free times · New York time</p>
+    <div class="rem-horas" id="rem-horas" role="group" aria-label="Times"></div>
+    <p class="dlg-erro" id="rem-erro" role="alert"></p>
+    <div class="dlg-bts">
+      <button class="btn btn-sec" value="cancel" type="submit" id="rem-fechar">Keep the time</button>
+      <button class="btn btn-pri" type="button" id="rem-salvar">Move to this time</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dlg" id="dlg-confirma" aria-labelledby="conf-tit">
+  <form method="dialog" class="dlg-in">
+    <h2 id="conf-tit"></h2>
+    <p id="conf-txt"></p>
+    <div class="dlg-bts">
+      <button class="btn btn-sec" value="nao" type="submit" id="conf-nao"></button>
+      <button class="btn btn-pri" value="sim" type="submit" id="conf-sim"></button>
+    </div>
+  </form>
+</dialog>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="../js/data.js?v=1"></script>
+<script src="../js/agenda.js?v=1"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>
